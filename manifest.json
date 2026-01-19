@@ -1,7 +1,7 @@
 {
   "name": "My Letter to You",
   "short_name": "My Letter",
-  "start_url": "https://github.com/dev-johan-swart/letter-app-dad.git",
+  "start_url": "/letter-app-dad/",
   "scope": "/letter-app-dad/",
   "display": "standalone",
   "background_color": "#0b0b0b",
@@ -19,3 +19,4 @@
     }
   ]
 }
+
