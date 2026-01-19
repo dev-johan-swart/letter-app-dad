@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vir my Pa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="manifest" href="/letter-app-dad/manifest.json">
+  <meta name="theme-color" content="#0b0b0b">
+
+  <style>
+    :root{
+      --bg1:#f6efe7;
+      --bg2:#e9dccb;
+      --ink:#3b2f2f;
+      --gold:#b89b5e;
+      --soft:#fffaf4;
+      --shadow:0 10px 30px rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Source Serif 4', serif;
+      color:var(--ink);
+      background:linear-gradient(180deg,var(--bg1),var(--bg2));
+    }
+    .wrap{
+      max-width:920px;
+      margin:0 auto;
+      padding:28px 18px 80px;
+    }
+    .card{
+      background:var(--soft);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      padding:28px 24px;
+      margin:22px 0;
+    }
+    h1,h2{
+      font-family:'Playfair Display', serif;
+      letter-spacing:.3px;
+    }
+    h1{font-size:clamp(32px,5vw,48px); margin:6px 0 10px}
+    h2{font-size:clamp(22px,3.5vw,30px); margin:0 0 10px}
+    p{font-size:clamp(18px,2.6vw,22px); line-height:1.6}
+
+    .hero{
+      text-align:center;
+      padding:44px 22px 36px;
+      background:radial-gradient(1200px 400px at 50% -50%, #fff, transparent), var(--soft);
+    }
+    .subtitle{opacity:.85}
+
+    .btn{
+      appearance:none; border:0; cursor:pointer;
+      padding:14px 22px; border-radius:999px;
+      font-size:18px; font-family:inherit;
+      background:linear-gradient(135deg,#d9c28a,#b89b5e);
+      color:#2b2318; box-shadow:0 8px 18px rgba(0,0,0,.18);
+    }
+    .btn.ghost{
+      background:#fff; border:1px solid #e6d7b8;
+    }
+    .btn-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+
+    .fade{opacity:0; transform:translateY(10px); transition:all .9s ease}
+    .fade.show{opacity:1; transform:none}
+
+    .music{
+      position:fixed; right:16px; bottom:16px;
+      background:var(--soft); border-radius:16px;
+      box-shadow:var(--shadow); padding:10px 12px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .music span{font-size:14px; opacity:.85}
+
+    .toggle{
+      width:46px; height:28px; border-radius:999px;
+      background:#e6d7b8; position:relative; cursor:pointer;
+    }
+    .toggle::after{
+      content:''; width:22px; height:22px; border-radius:50%;
+      background:#fff; position:absolute; top:3px; left:3px;
+      transition:left .25s ease;
+      box-shadow:0 2px 6px rgba(0,0,0,.25);
+    }
+    .toggle.on{background:#cdb27a}
+    .toggle.on::after{left:21px}
+
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+    .tile{
+      background:#fff; border-radius:18px; padding:18px;
+      box-shadow:var(--shadow); cursor:pointer;
+      transition:transform .2s ease
+    }
+    .tile:hover{transform:translateY(-2px)}
+
+    .modal{
+      position:fixed; inset:0; background:rgba(0,0,0,.45);
+      display:none; align-items:center; justify-content:center;
+      padding:18px;
+    }
+    .modal.show{display:flex}
+    .modal .card{max-width:640px}
+
+    footer{opacity:.6; text-align:center; margin-top:40px}
+  </style>
+</head>
+<body>
+  <audio id="bgm" src="./music/song.mp3" loop></audio>
+
+  <div class="wrap">
+    <section class="card hero fade">
+      <h1>Vir my Pa</h1>
+      <p class="subtitle" id="dedication">Vir Pa — my held, my voorbeeld, my tuiste</p>
+      <div class="btn-row" style="margin-top:18px">
+        <button class="btn" id="start">Lees verder</button>
+      </div>
+    </section>
+
+    <section class="card fade">
+      <h2>’n Stil boodskap vir Pa</h2>
+      <p>
+        Pa, daar is woorde wat stadig gelees moet word — soos mens ou foto’s stadig vashou.
+        Daarom het ek hierdie plek gemaak, sodat pa rustig kan lees, asemhaal,
+        en weet hoe diep pa se lewe in myne ingeweef is.
+      </p>
+      <p>
+        Wanneer ek terugkyk, staan pa daar. Nie net in groot oomblikke nie,
+        maar in klein, stil tye ook — waar liefde nie hard hoef te wees om sterk te wees nie.
+      </p>
+    </section>
+
+    <section class="card fade">
+      <p>
+        Soveel van my gelukkigste herinneringe dra pa se handmerk.
+        Dinge wat moontlik was omdat pa my gedra het, gelei het,
+        en altyd net daar was — sonder voorwaardes.
+      </p>
+      <p>
+        Sonder pa se liefde sou my wêreld kleiner gewees het.
+        Met dit, het dit wyer, ryker en voller geword.
+        Ek is oneindig dankbaar dat pa my pa is.
+      </p>
+    </section>
+
+    <section class="card fade">
+      <h2>Klein herinneringe om oop te maak</h2>
+      <div class="grid">
+        <div class="tile" data-msg="Dankie, Pa, vir elke opoffering wat pa gemaak het — selfs dié wat ek eers later verstaan het.">Dankie</div>
+        <div class="tile" data-msg="Ek dink altyd aan al die braai’s by pa se huis — lag, vuur, rook in die lug en familie naby. Dit was eenvoudige oomblikke, maar dit was huis.">Braai by Pa</div>
+        <div class="tile" data-msg="Vakansie tyd sal vir my altyd ’n plek van rus wees. Natuur, stilte en familie — alles saam omdat pa dit moontlik gemaak het.">Vakansies</div>
+        <div class="tile" data-msg="Pa het my geleer hoe om reg op te tree en ’n goeie mens te wees — selfs wanneer pa nie daar was nie. Daardie les dra ek elke dag saam.">Lewenswaardes</div>
+        <div class="tile" data-msg="Pa se teenwoordigheid was nog altyd my anker. Selfs vandag voel ek dit nog.">Daar wees</div>
+        <div class="tile" data-msg="Dankie, Pa, vir elke opoffering wat pa gemaak het, selfs wanneer niemand dit gesien het nie.">Opoffering</div>
+        <div class="tile" data-msg="Pa het my geleer wat dit beteken om reg te leef, selfs wanneer dit moeilik is.">Lewenslesse</div>
+        <div class="tile" data-msg="Die beste dele van wie ek is, dra iets van pa in hulle.">Invloed</div>
+        <div class="tile" data-msg="Die veiligste plek in my herinneringe het altyd pa se teenwoordigheid.">Veiligheid</div>
+        <div class="tile" data-msg="Ek is en sal altyd trots wees om pa se kind te wees.">Trots</div>
+      </div>
+    </section>
+
+    <section class="card fade">
+      <h2>’n Kosbare oomblik</h2>
+      <p>
+        Hierdie foto dra ’n herinnering wat vir my baie kosbaar is.
+        Elke keer wanneer pa daarna kyk, hoop ek pa voel hoe geliefd pa is.
+      </p>
+      <img src="https://e7.pngegg.com/pngimages/615/525/png-clipart-father-feeling-child-family-love-father-day-love-child-thumbnail.png" alt="Kosbare herinnering" style="width:100%; border-radius:18px; margin-top:12px; box-shadow:var(--shadow)" />
+    </section>
+
+    <section class="card fade">
+      <p>
+        Pa, selfs wanneer ons mekaar min sien, bly pa naby aan my.
+        Elke herinnering, elke les, elke oomblik saam — dit leef voort.
+      </p>
+      <p>
+        Ek wil hê pa moet weet: pa beteken vir my die wêreld.
+        Hierdie liefde verander nie. Dit bly.
+      </p>
+    </section>
+
+    <section class="card fade">
+      <h2>’n Stil afsluiting</h2>
+      <p>
+        Pa, ek hoop hierdie woorde bring vir pa vrede.
+        Pa se lewe het betekenis — en dit leef voort in my.
+      </p>
+      <p>
+        Pa is geliefd. Pa is onthou. Pa is nooit alleen nie.
+      </p>
+      <div class="btn-row" style="margin-top:18px">
+        <button class="btn ghost" id="restart">Lees weer 🤍</button>
+      </div>
+    </section>
+
+    <footer>Met al my liefde ❤️</footer>
+  </div>
+
+  <div class="music">
+    <span>Musiek</span>
+    <div class="toggle" id="musicToggle" aria-label="Skakel musiek"></div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="card">
+      <p id="modalText"></p>
+      <div class="btn-row"><button class="btn ghost" id="close">Maak toe</button></div>
+    </div>
+  </div>
+
+  <script>
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/letter-app-dad/service-worker.js");
+    }
+
+    const fades=[...document.querySelectorAll('.fade')];
+    const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('show')), {threshold:.2});
+    fades.forEach(f=>io.observe(f));
+
+    const bgm=document.getElementById('bgm');
+    const toggle=document.getElementById('musicToggle');
+    let playing=false;
+
+    function setToggle(){toggle.classList.toggle('on',playing)}
+
+    document.getElementById('start').onclick=()=>{
+      if(!playing){ bgm.volume=.25; bgm.play().catch(()=>{}); playing=true; setToggle(); }
+      window.scrollTo({top:window.innerHeight, behavior:'smooth'});
+    };
+
+    toggle.onclick=()=>{
+      playing=!playing;
+      if(playing){ bgm.play().catch(()=>{}); } else { bgm.pause(); }
+      setToggle();
+    };
+
+    const modal=document.getElementById('modal');
+    const modalText=document.getElementById('modalText');
+    document.querySelectorAll('.tile').forEach(t=>{
+      t.onclick=()=>{ modalText.textContent=t.dataset.msg; modal.classList.add('show'); };
+    });
+    document.getElementById('close').onclick=()=>modal.classList.remove('show');
+
+    document.getElementById('restart').onclick=()=>{
+      window.scrollTo({top:0, behavior:'smooth'});
+    };
+  </script>
+</body>
+</html>
